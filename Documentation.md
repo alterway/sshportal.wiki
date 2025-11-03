@@ -1,74 +1,52 @@
-Command list
+For every commands, type `help` to see available options.
 
-```sh
-# acl management
-acl help
-acl create [-h] [--hostgroup=HOSTGROUP...] [--usergroup=USERGROUP...] [--pattern=<value>] [--comment=<value>] [--action=<value>] [--weight=value]
-acl inspect [-h] ACL...
-acl ls [-h] [--latest] [--quiet]
-acl rm [-h] ACL...
-acl update [-h] [--comment=<value>] [--action=<value>] [--weight=<value>] [--assign-hostgroup=HOSTGROUP...] [--unassign-hostgroup=HOSTGROUP...] [--assign-usergroup=USERGROUP...] [--unassign-usergroup=USERGROUP...] ACL...
+```
+config> help
+NAME:
+   config - A new cli application
 
-# config management
-config help
-config backup [-h] [--indent] [--decrypt]
-config restore [-h] [--confirm] [--decrypt]
+USAGE:
+   config  [command [command options]]
 
-# event management
-event help
-event ls [-h] [--latest] [--quiet]
-event inspect [-h] EVENT...
+COMMANDS:
+   acl        Manages ACLs
+   config     Manages global configuration
+   event      Manages events
+   host       Manages hosts
+   hostgroup  Manages host groups
+   info       Shows system-wide information
+   key        Manages keys
+   user       Manages users
+   usergroup  Manages user groups
+   userkey    Manages userkeys
+   session    Manages sessions
+   version    Shows the SSHPortal version information
+   exit       Exit
+   help, h    Shows a list of commands or help for one command
+```
+For example :
 
-# host management
-host help
-host create [-h] [--name=<value>] [--password=<value>] [--comment=<value>] [--key=KEY] [--group=HOSTGROUP...] [--hop=HOST] [--logging=MODE] <username>[:<password>]@<host>[:<port>]
-host inspect [-h] [--decrypt] HOST...
-host ls [-h] [--latest] [--quiet]
-host rm [-h] HOST...
-host update [-h] [--name=<value>] [--comment=<value>] [--key=KEY] [--assign-group=HOSTGROUP...] [--unassign-group=HOSTGROUP...] [--logging-MODE] [--set-hop=HOST] [--unset-hop] [--reset] HOST...
+```
+config> user help
+NAME:
+   config user - Manages users
 
-# hostgroup management
-hostgroup help
-hostgroup create [-h] [--name=<value>] [--comment=<value>]
-hostgroup inspect [-h] HOSTGROUP...
-hostgroup ls [-h] [--latest] [--quiet]
-hostgroup rm [-h] HOSTGROUP...
+USAGE:
+   config user [command [command options]]
 
-# key management
-key help
-key create [-h] [--name=<value>] [--type=<value>] [--length=<value>] [--comment=<value>]
-key import [-h] [--name=<value>] [--comment=<value>]
-key inspect [-h] [--decrypt] KEY...
-key ls [-h] [--latest] [--quiet]
-key rm [-h] KEY...
-key setup [-h] KEY
-key show [-h] KEY
+COMMANDS:
+   inspect  Shows detailed information on one or more users
+   invite   Invites a new user
+   ls       Lists users
+   rm       Removes one or more users
+   update   Updates an existing user
+```
+```
+config> user invite help
+COMMANDS:
 
-# session management
-session help
-session ls [-h] [--latest] [--quiet]
-session inspect [-h] SESSION...
-
-# user management
-user help
-user invite [-h] [--name=<value>] [--comment=<value>] [--group=USERGROUP...] <email>
-user inspect [-h] USER...
-user ls [-h] [--latest] [--quiet]
-user rm [-h] USER...
-user kick [-h] USER
-user ban [-h] USER
-user update [-h] [--name=<value>] [--email=<value>] [--set-admin] [--unset-admin] [--assign-group=USERGROUP...] [--unassign-group=USERGROUP...] USER...
-
-# usergroup management
-usergroup help
-usergroup create [-h] [--name=<value>] [--comment=<value>]
-usergroup inspect [-h] USERGROUP...
-usergroup ls [-h] [--latest] [--quiet]
-usergroup rm [-h] USERGROUP...
-
-# other
-exit [-h]
-help, h
-info [-h]
-version [-h]
+GLOBAL OPTIONS:
+   --name string                                                            Assigns a name to the user
+   --comment string                                                         Adds a comment
+   --group USERGROUPS, -g USERGROUPS [ --group USERGROUPS, -g USERGROUPS ]  Names or IDs of USERGROUPS (default: "default")
 ```
